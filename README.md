@@ -102,7 +102,19 @@ node --test activity.test.mjs
 2. Add a complete third step and save. Check the previous version and analyze again. The expected score is 100/100.
 3. Start a simulation, mark one step **Blocked** and complete the others. Finish and open the saved report to review the blocked step.
 
-**Screenshot placeholder** — Add screenshots of the quality result and simulation report under `docs/screenshots/` and embed them here after removing any sensitive information.
+## Screenshots
+
+### Runbook Quality Analysis
+
+Shows the runbook quality score of **100/100**, with all four quality checks passing.
+
+![Runbook Quality Analysis](docs/screenshots/runbook-quality-check.png)
+
+### Simulation History
+
+Shows two saved simulation outcomes: one **Completed** and one **Blocked**.
+
+![Simulation History](docs/screenshots/simulation-history.png)
 
 ## AI development experience
 
