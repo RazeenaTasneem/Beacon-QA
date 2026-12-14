@@ -1,0 +1,31 @@
+.rb, .rb fieldset, .rbStep { display: grid; gap: 16px; min-width: 0 }
+.rb { padding: clamp(16px, 3vw, 30px); overflow-wrap: anywhere; grid-template-columns: minmax(0, 1fr) }
+.rb fieldset { margin: 0; border: none; padding: 0 }
+.rb .rbStep { padding: 16px; background: #f6f8fb; border: 1px solid #dfe6ef; border-radius: 10px }
+.rb article p, .rb > p { white-space: pre-wrap }
+.rb legend { font-weight: 700 }
+.rb label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0 }
+.rb input, .rb textarea, .rb select {
+  padding: 10px; width: 100%; min-width: 0; border: 1px solid #bdcad9; border-radius: 7px;
+  font: 400 15px/1.5 "Segoe UI", system-ui, sans-serif; color: inherit; background: white; resize: vertical;
+}
+.rbColumns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 14px }
+.rbActions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.rbActions h2, .rbActions button:first-child:not(.primary, .rbStep button) { margin-right: auto }
+.rb button { justify-self: start; padding: 9px 13px; border-radius: 8px; color: #08786f; font-size: 14px; font-weight: 600 }
+.rb button:hover { background: #edf8f7 }
+.rb button:disabled { opacity: .5; cursor: default }
+.rb .primary { background: #087e77; color: white }
+.rb .primary:hover { background: #05645e }
+.rb .danger, .rb [role=alert] { color: #af3427 }
+.rb [role=status] { color: #087753 }
+.rb .rbRow { width: 100%; text-align: left; border-top: 1px solid #e7ebf2; border-radius: 0; padding: 16px 4px; color: inherit; flex-wrap: wrap }
+.rbRow strong { margin-right: auto; font-size: 16px }
+.rbRow svg { color: #617187 }
+.rbMeta { font-size: 14px; color: #617187; font-weight: 400 }
+.rb .draft, .rb .published { background: #edf1f6; color: #415670; padding: 4px 10px; border-radius: 16px; text-transform: capitalize; font-weight: 600 }
+.rb .published { background: #e8f9f2; color: #087753 }
+@media (max-width: 650px) {
+  .rbRow .rbMeta { order: 1; width: 100% }
+  .rb button { padding: 9px 8px }
+}

@@ -1,0 +1,132 @@
+﻿.layout { --rail: 238px; --pad: clamp(24px, 3.5vw, 64px); padding-left: var(--rail) }
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 20px;
+  background: #101e34;
+  color: #c0ccdb;
+  overflow: auto;
+}
+aside a, button, header, .crumb, .health, .health span, .heading, .heading span,
+.panelTitle, .panelTitle a, .card, .card div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand { padding: 23px 10px 40px; color: white; font-size: 22px; font-weight: 700; letter-spacing: -.6px }
+.brand img { width: 34px }
+nav small { display: block; margin: 0 14px 14px; color: #91a4bd; text-transform: uppercase; font: 600 11px system-ui; letter-spacing: 1.5px }
+nav a, .help { gap: 14px; font-weight: 500; padding: 13px 14px; margin-bottom: 5px; border-radius: 9px }
+nav a:hover, .help:hover { background: #ffffff0d; color: white }
+nav [aria-current] { background: #143e4b; color: #64ebd6 }
+.help { margin: auto 0 0; font-size: 14px }
+header, .heading, .panelTitle { justify-content: space-between }
+header { height: 70px; background: white; padding: 0 var(--pad); border-bottom: 1px solid #e1e7ef; font-size: 14px }
+.menu { display: none }
+.crumb, .heading span { color: #64748b }
+.crumb strong { font-weight: 600; color: #27384f }
+.health span { gap: 8px; border-radius: 20px; padding: 6px 12px; font-size: 13px; font-weight: 600; background: #f4f6f9 }
+.health span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor }
+.health .Connected { background: #e8f9f2; color: #087753 }
+.Connected::before { background: #13b981 !important }
+.health .Unreachable { background: #ffedeb; color: #af3427 }
+.health button, dialog button { padding: 8px; color: #52657c; border-radius: 7px }
+.health button:hover, dialog button:hover { background: #eef3f7 }
+main { margin: auto; padding: 30px var(--pad) 48px; max-width: 1350px; display: grid; gap: 24px }
+.heading span { font-size: 14px }
+.welcome, .card, .panel, dialog { border: 1px solid #dfe6ef; border-radius: 15px; background: white; box-shadow: 0 2px 4px #24365405 }
+.welcome {
+  padding: 30px 32px;
+  background: #e2f7f5 url('/coast.svg') right bottom / auto 100% no-repeat;
+  border-color: #c5e9e6;
+}
+.welcome h2 { font-size: 25px; letter-spacing: -.7px }
+.welcome p { color: #405d67; max-width: min(395px, 52%); margin: 6px 0 21px; font-size: 16px }
+.welcome button { padding: 10px 17px; background: #087e77; color: white; border-radius: 8px; font-size: 14px; font-weight: 600 }
+.welcome button:hover { background: #05645e }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px }
+.card { padding: 21px 23px; flex-wrap: wrap; gap: 14px 12px }
+.card:hover { border-color: #68bcb7; box-shadow: 0 4px 12px #10455b0c }
+.card span, .empty span { display: grid; place-items: center; border-radius: 11px; width: 42px; height: 42px; background: #def7f3; color: #07837a }
+.simulations span { background: #efebff; color: #7353ce }
+.history span { background: #e6efff; color: #3974d5 }
+.card > svg { margin-left: auto; color: #74859b }
+.card div { width: 100%; font-size: 14px; color: #66768c }
+.card b { color: #26374f; font-size: 30px; line-height: 1 }
+.panelTitle { padding: 19px 24px; border-bottom: 1px solid #e7ebf2 }
+.panelTitle a { font-size: 14px; gap: 6px; color: #08786f; font-weight: 600 }
+.panelTitle a:hover { text-decoration: underline }
+.activityList { list-style: none; padding: 0; margin: 0; font-size: 14px }
+.activityList li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 14px 24px;
+}
+.activityList li + li { border-top: 1px solid #e7ebf2 }
+.activityList strong { overflow-wrap: anywhere }
+.activityList time { color: #617187; font-size: 13px }
+.activityList span { border-radius: 6px; padding: 4px; font-weight: 600; text-align: center }
+.activityList .blocked { background: #fff0eb; color: #993718 }
+.activityList .completed, .activityList .created { background: #def7f3; color: #07675f }
+.activityList .updated { background: #e6efff; color: #285ab0 }
+@media (max-width: 650px) {
+  .activityList li { grid-template-columns: 96px minmax(0, 1fr); padding: 12px }
+  .activityList time { grid-column: 2 }
+}
+.historyTable { overflow-x: auto; border-radius: 15px }
+.historyTable table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left }
+.historyTable th, .historyTable td { padding: 14px 16px; white-space: nowrap }
+.historyTable thead { background: #f5f8fc; color: #485a70 }
+.historyTable tbody tr { border-top: 1px solid #e7ebf2 }
+.historyTable tbody th { min-width: 140px; white-space: normal; overflow-wrap: anywhere }
+.historyTable .blocked { color: #a33c19; font-weight: 600 }
+.historyTable .completed, .historyRetry { color: #08786f; font-weight: 600 }
+.historyRetry { margin: 12px auto 0 }
+.empty { text-align: center; padding: 42px 18px 48px }
+.empty span { margin: 0 auto 14px; background: #f0f5fa; color: #657c99; border-radius: 50%; width: 58px; height: 58px }
+.empty p { margin-top: 5px; font-size: 14px }
+dialog { width: min(90%, 470px); color: inherit; padding: 28px }
+dialog::backdrop { background: #10203988 }
+dialog button { float: right }
+dialog h3 { margin: 22px 0 6px }
+@media (max-width: 1150px) {
+  .layout { --rail: 210px; --pad: 24px }
+  aside { padding-inline: 9px }
+  .cards { gap: 12px }
+  .card { padding: 16px; gap: 10px }
+  .welcome { background-size: 60% auto }
+}
+@media (max-width: 960px) {
+  .layout { padding: 0 }
+  .menu { display: flex; font-weight: 700; font-size: 17px }
+  .crumb, .sidebar, .brand { display: none }
+  .open .sidebar { display: block; position: fixed; inset: 70px 0 0; background: #101e3455; z-index: 2 }
+  aside { top: 70px; padding-top: 24px; width: 240px }
+  header { position: sticky; top: 0; z-index: 1 }
+}
+@media (max-width: 720px) {
+  .layout { --pad: 16px }
+  .heading span { display: none }
+  main { gap: 16px; padding-top: 20px }
+  h1 { font-size: 26px }
+  .welcome { padding: 20px 20px clamp(110px, 30vw, 155px); background-size: auto clamp(135px, 38vw, 200px) }
+  .welcome h2 { font-size: 21px }
+  .welcome p { max-width: 100%; font-size: 14px; margin-bottom: 14px }
+  .cards { grid-template-columns: 1fr }
+  .card { padding: 12px; font-size: 14px }
+  .card div { width: auto; margin-left: auto; font-size: 12px }
+  .card b { display: none }
+  .card > svg { order: 1; margin: 0 }
+  .panelTitle { padding: 16px 12px }
+  .panelTitle h2 { font-size: 15px }
+  .panelTitle a, .health span { font-size: 12px }
+  .health, .menu { gap: 5px }
+  .health span { padding: 5px 7px }
+  .menu { font-size: 14px }
+  .health button { padding: 6px }
+}

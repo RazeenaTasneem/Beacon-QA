@@ -1,0 +1,41 @@
+.reportLink, .simulationReport .Completed { color: #08786f; font-weight: 600 }
+.reportLink:hover { text-decoration: underline }
+.simulationReport { padding: 24px; overflow-wrap: anywhere }
+.simulationReport .Blocked { color: #a33c19 }
+.reportActions, .simulationReport dl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.printReport { background: #08786f; color: white; padding: 9px 15px; border-radius: 8px }
+.simulationReport h2 { font-size: 24px; margin-bottom: 12px }
+.simulationReport dl { padding: 16px; background: #f5f8fc; border-radius: 10px }
+.simulationReport dd { margin: 0; font-weight: 700; font-size: 18px }
+.simulationReport ol { padding-left: 24px }
+.simulationReport li { padding: 12px 0; border-top: 1px solid #dce4ec; break-inside: avoid }
+.simulationReport li p { white-space: pre-wrap }
+.simulationReport li b { display: inline-block; margin-left: 12px }
+
+@media print {
+  .layout:has(.simulationReport) > :not(main),
+  main:has(.simulationReport) > :not(.panel),
+  .simulationReport .reportActions { display: none }
+  body:has(.simulationReport), .layout:has(.simulationReport),
+  main:has(.simulationReport), .panel:has(.simulationReport), .simulationReport {
+    display: block;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    overflow: visible;
+    background: white;
+    border: none;
+    box-shadow: none;
+    font-size: 11pt;
+  }
+  .simulationReport p { color: #222 }
+  .simulationReport dl { border: 1px solid #aaa; break-inside: avoid }
+  .simulationReport h3 { break-after: avoid }
+}

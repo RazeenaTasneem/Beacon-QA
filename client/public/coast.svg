@@ -1,0 +1,31 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 224">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a5e2e0"/><stop offset="1" stop-color="#f5fff2"/></linearGradient>
+  <linearGradient id="fog"><stop stop-color="#e2f7f5"/><stop offset=".5" stop-color="#e2f7f5" stop-opacity="0"/></linearGradient>
+  <g id="pine"><path d="M0 0l-8 22h4l-8 15h8l-11 17h30L4 37h8L4 22h4Z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v224H0z"/>
+<circle cx="362" cy="100" r="65" fill="#fff5cd"/>
+<path fill="#ffffef" opacity=".8" d="M445 60 84 9v99zM450 60 600 28v59z"/>
+<path fill="#8acbc9" d="M50 174l110-49 44 9 90-40 54 36 60-14 81 14 111-55v120H50z"/>
+<path fill="#55afb0" d="M80 122l79-17 101 43 42-11 58 23 118-3 122-53v84H80z"/>
+<path fill="#85d4d0" d="M0 159h600v65H0z"/>
+<path stroke="#e6fff5" stroke-width="3" stroke-linecap="round" d="M290 165h102m-81 8h46m-72 11h43m-17 10h62m-108 11h32m-109-32h43m-98 20h87m-106 18h56m213-39h30"/>
+<g fill="none" stroke="#225669" stroke-width="2.4" stroke-linecap="round">
+<path d="M240 82q8-4 14 3 3-9 12-10m12-16q6-2 11 4 3-6 9-7m34 29q4-2 8 2 2-5 6-5"/>
+</g>
+<path fill="#277884" d="M600 136l-35-5-31 24-45-9-58 29-47 5-49 44h265z"/>
+<g fill="#145565">
+<use href="#pine" transform="translate(510 101) scale(.85)"/><use href="#pine" x="533" y="88"/>
+<use href="#pine" transform="translate(562 58) scale(1.6)"/><use href="#pine" transform="translate(594 78) scale(1.4)"/>
+</g>
+<path fill="#fffef1" d="M432 77h28l13 86h-54z"/>
+<path fill="#badbd5" d="M450 77h10l13 86h-18z"/>
+<path fill="#e87553" d="M429 94h34l3 21h-40zM423 136h46l3 20h-52z"/>
+<path fill="#183e53" d="M425 72h42l-5 8h-32zM428 51l18-14 18 14zM443 89v-6h6v6zm0 42v-10h6v10z"/>
+<path stroke="#173f51" stroke-width="3" fill="#ffde83" d="M435 52h22v20h-22zM446 39V29m-22 43V62h44v10"/>
+<path fill="#1b5666" d="M600 140l-66-10-39 32-49-12-50 15-30 33-52 8-22 18h308z"/>
+<path fill="#11384a" d="M600 164l-31-10-48 32-41-17-59 25-17 30h196z"/>
+<path fill="#348892" d="M446 150l-23 30-57 18 30-33zM534 130l-10 20-29 12zM480 169l-42 45-34 10 17-30z"/>
+<path fill="url(#fog)" d="M0 0h600v224H0z"/>
+</svg>
