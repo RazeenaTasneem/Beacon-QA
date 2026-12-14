@@ -3,7 +3,7 @@ import BackendStatus from './BackendStatus.jsx'
 import Icon from './Icon.jsx'
 import './App.css'
 import Runbooks from './Runbooks.jsx'
-import SimulationHistory from './SimulationHistory.jsx'
+import SimulationHistory, { loadRecords } from './SimulationHistory.jsx'
 import RecentActivity from './RecentActivity.jsx'
 
 const sections = [
@@ -41,7 +41,36 @@ function EmptyState({ section }) {
   )
 }
 
+export function DashboardCards({ runbooks, simulations }) {
+  const counts = { runbooks, simulations }
+  return (
+    <div className="cards">
+      {sections.slice(1, 4).map(({ id, title, metric }) => (
+        <a className={'card ' + id} key={id} href={'#' + id}>
+          <span><Icon name={id} size={22} /></span>
+          <strong>{metric || title}</strong>
+          <Icon name="next" size={16} />
+          {id === 'history' ? <div>View simulation history</div> :
+            <div role="status" aria-label={title}>
+              {counts[id] === undefined ? 'Loading…' :
+                counts[id] === null ? 'Unavailable' : <b>{counts[id]}</b>}
+            </div>}
+        </a>
+      ))}
+    </div>
+  )
+}
+
 function Dashboard({ guide }) {
+  const [runbooks, setRunbooks] = useState()
+  const [simulations, setSimulations] = useState()
+
+  useEffect(() => {
+    const controller = new AbortController()
+    loadRecords('/api/runbooks', controller.signal, setRunbooks)
+    return () => controller.abort()
+  }, [])
+
   return (
     <>
       <section className="welcome">
@@ -49,24 +78,14 @@ function Dashboard({ guide }) {
         <p>Your workspace for runbook quality assurance and incident rehearsal.</p>
         <button onClick={guide}>Getting started <Icon name="arrow" size={17} /></button>
       </section>
-      <div className="cards">
-        {sections.slice(1, 4).map(({ id, title, metric }) => (
-          <a className={'card ' + id} key={id} href={'#' + id}>
-            <span><Icon name={id} size={22} /></span>
-            <strong>{metric || title}</strong>
-            <Icon name="next" size={16} />
-            {id === 'history' ? <div>View simulation history</div> :
-              <div><b aria-hidden="true">—</b>No data yet</div>}
-          </a>
-        ))}
-      </div>
+      <DashboardCards runbooks={runbooks} simulations={simulations} />
       <RecentActivity />
       <section className="panel">
         <div className="panelTitle">
           <h2>Recent executions</h2>
           <a href="#history">View history <Icon name="arrow" size={16} /></a>
         </div>
-        <SimulationHistory limit={3} />
+        <SimulationHistory limit={3} onCount={setSimulations} />
       </section>
     </>
   )

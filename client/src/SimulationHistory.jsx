@@ -1,7 +1,28 @@
 import { useEffect, useState } from 'react'
 import SimulationReport from './SimulationReport.jsx'
 
-export default function SimulationHistory({ limit }) {
+// Both dashboard lists use the same loading, failure and cancellation rules.
+// eslint-disable-next-line react-refresh/only-export-components
+export async function loadRecords(url, signal, onCount) {
+  onCount?.(undefined)
+  try {
+    const response = await fetch(url, {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
+    })
+    if (!response.ok) throw new Error('List request failed')
+    const records = await response.json()
+    if (!Array.isArray(records) || !records.every(item => typeof item?._id === 'string' && item._id)) {
+      throw new Error('Invalid list response')
+    }
+    if (!signal.aborted) onCount?.(records.length)
+    return records
+  } catch {
+    if (!signal.aborted) onCount?.(null)
+    return null
+  }
+}
+
+export default function SimulationHistory({ limit, onCount }) {
   const [records, setRecords] = useState(null)
   const [reportId, setReportId] = useState(null)
   const [failed, setFailed] = useState(false)
@@ -9,22 +30,13 @@ export default function SimulationHistory({ limit }) {
 
   useEffect(() => {
     const controller = new AbortController()
-    async function load() {
-      try {
-        const response = await fetch('/api/runbooks/simulations', {
-          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]),
-        })
-        if (!response.ok) throw new Error('History request failed')
-        const data = await response.json()
-        if (!Array.isArray(data)) throw new Error('Invalid history response')
-        if (!controller.signal.aborted) setRecords(data)
-      } catch {
-        if (!controller.signal.aborted) setFailed(true)
-      }
-    }
-    load()
+    loadRecords('/api/runbooks/simulations', controller.signal, onCount).then(data => {
+      if (controller.signal.aborted) return
+      if (data) setRecords(data)
+      else setFailed(true)
+    })
     return () => controller.abort()
-  }, [attempt])
+  }, [attempt, onCount])
 
   if (reportId) return <SimulationReport id={reportId} onBack={() => setReportId(null)} />
   if (failed) return (
@@ -44,6 +56,10 @@ export default function SimulationHistory({ limit }) {
     </div>
   )
 
+  return <HistoryTable records={records} limit={limit} setReportId={setReportId} />
+}
+
+export function HistoryTable({ records, limit, setReportId }) {
   return (
     <div className="historyTable">
       <table aria-label="Simulation history">
